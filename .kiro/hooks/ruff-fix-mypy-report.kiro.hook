@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Ruff Fix & Mypy Report",
+  "description": "Runs Ruff on the entire codebase and auto-fixes all fixable issues. Lists remaining issues grouped by file with rule codes and explanations. Then runs mypy in strict mode and reports all type errors without fixing them.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Run the following steps in order:\n\n1. **Ruff auto-fix**: Run `ruff check --fix app/` to auto-fix all fixable issues. Report how many fixes were applied.\n\n2. **Ruff remaining issues**: Run `ruff check app/` to find issues that could not be auto-fixed. Group the output by file and for each issue include:\n   - The rule code (e.g. E501, F401)\n   - The line number\n   - A one-line plain-English explanation of what's wrong\n   Do NOT add `# noqa` comments to suppress any warnings unless there is a documented reason. Do NOT change any business logic.\n\n3. **Mypy strict report**: Run `mypy --strict app/` and report all type errors exactly as mypy outputs them, grouped by file. Do NOT fix any mypy errors — only report them.\n\nUse the activated virtual environment (check for `.venv/` in the repo root and activate it before running commands). All commands should be run from the workspace root."
+  }
+}
