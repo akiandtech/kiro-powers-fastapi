@@ -11,6 +11,7 @@ FastAPI auto-generates OpenAPI docs from code. Consistent conventions ensure the
 - Plural nouns for collections: `/items`, `/users`
 - Kebab-case for multi-word resources: `/order-items`
 - No trailing slashes on collections (FastAPI redirects these by default — avoid ambiguity)
+- Action endpoints should be suffixed with a colon `:`: `/items/:export`
 - Feature routers use `prefix` on `APIRouter`; mount via `app.include_router()`
 
 ```python
